@@ -7,6 +7,7 @@ every check it declares passes in this run; otherwise "unverified" + reason.
 Files are rewritten only when evidence changed (timestamps alone don't count),
 so the daily workflow commits only on change.
 Usage: python3 scripts/verify.py [--check]   (--check: exit 1 if anything unverified)
+       python3 scripts/verify.py --status    (read continuity.json only, no network; exit 1 if anything unverified)
 """
 import hashlib, json, os, sys, time, urllib.request, urllib.error
 from datetime import datetime, timezone
@@ -60,13 +61,15 @@ def check_json_count(url, spec):
     ev = {"key": spec["key"], "count": n, "expected": spec["equals"]}
     return ev, (None if n == spec["equals"] else f"{spec['key']} has {n}, expected {spec['equals']}")
 
-def check_commit(repo, commit, url=""):
+def check_commit(repo, commit, url="", branch=None):
     kind, name = repo.split(":", 1)
     if kind == "github":
         st, body, _ = fetch(f"https://api.github.com/repos/{name}", api=True)
         if st != 200: return {"repo": repo}, f"GitHub API {st} reading {name}"
         default, basis = json.loads(body)["default_branch"], "default branch"
-        if ".github.io/" in url or not url.startswith("https://github.com/"):
+        if branch:
+            default, basis = branch, "branch named in the manifest"
+        elif ".github.io/" in url or not url.startswith("https://github.com/"):
             st, body, _ = fetch(f"https://api.github.com/repos/{name}/pages", api=True)
             if st == 200 and json.loads(body).get("source", {}).get("branch"):
                 default, basis = json.loads(body)["source"]["branch"], "GitHub Pages source branch"
@@ -99,7 +102,7 @@ def verify(dep):
     if dep.get("url"): run("http", check_http(dep["url"]))
     if dep.get("key_file"): run("key_file", check_http(dep["key_file"]))
     if dep.get("json_count"): run("json_count", check_json_count(dep["url"], dep["json_count"]))
-    if dep.get("commit") and dep.get("repo"): run("commit", check_commit(dep["repo"], dep["commit"], dep.get("url", "")))
+    if dep.get("commit") and dep.get("repo"): run("commit", check_commit(dep["repo"], dep["commit"], dep.get("url", ""), dep.get("branch")))
     ev["status"] = "unverified" if reasons else "verified"
     if reasons: ev["reason"] = "; ".join(reasons)
     return ev
@@ -133,7 +136,15 @@ def render(d):
     L += [f"- **{k}**: {v}" for k, v in d["glossary"].items()]
     return "\n".join(L) + "\n"
 
+def status_only():
+    d = json.load(open(MANIFEST, encoding="utf-8"))
+    bad = [(x["id"], x.get("evidence", {}).get("reason", "no evidence")) for x in d["deployments"] if x.get("evidence", {}).get("status") != "verified"]
+    for i, r in bad: print(f"unverified {i}  ({r})")
+    print(f"{len(d['deployments'])-len(bad)} verified, {len(bad)} unverified (from continuity.json)")
+    sys.exit(1 if bad else 0)
+
 def main():
+    if "--status" in sys.argv: return status_only()
     old = json.load(open(MANIFEST, encoding="utf-8"))
     d = json.loads(json.dumps(old))
     for dep in d["deployments"]:

@@ -22,7 +22,7 @@ A deployment entry carries a **claim** (`url`, `repo`, `commit`, `claimed_by`) a
 
 - `http`: HTTP status, sha256 and size of the body actually fetched (and `key_file` for a pinned asset such as a `.wasm`).
 - `json_count`: an expected item count read from live JSON (e.g. `canales` = 35).
-- `commit`: confirmation through the GitHub API (`compare/<commit>...<branch>`) that the commit exists **on the branch that is served** (the GitHub Pages source branch for `*.github.io` URLs, otherwise the default branch), or through the Hugging Face API that it is in the Space's `main` history.
+- `commit`: confirmation through the GitHub API (`compare/<commit>...<branch>`) that the commit exists **on the branch that is served** (the `branch` named in the entry if any, else the GitHub Pages source branch for `*.github.io` URLs when the API shows it, else the default branch), or through the Hugging Face API that it is in the Space's `main` history.
 - `checked_at_utc`: when this exact evidence was first observed. It only changes when the evidence changes; the daily workflow run log proves each re-check.
 
 If any check fails, the entry becomes `"status": "unverified"` with a `reason`. An agent report alone never makes anything verified.

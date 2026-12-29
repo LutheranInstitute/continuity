@@ -494,14 +494,15 @@
           "repo": "github:LutheranInstitute/aeee-lab",
           "sha": "8653c3301cc45fcec74457498533e752223cb3fe",
           "branch": "lab",
-          "branch_basis": "GitHub Pages source branch",
+          "branch_basis": "branch named in the manifest",
           "on_branch": true,
           "branch_head": "a9652218f6f57f4dfb6631283a6e79c3e814b062",
           "api": "https://api.github.com/repos/LutheranInstitute/aeee-lab/compare/8653c33...lab"
         },
         "status": "verified",
-        "checked_at_utc": "2026-12-29T20:01:45Z"
-      }
+        "checked_at_utc": "2026-12-29T20:06:32Z"
+      },
+      "branch": "lab"
     },
     {
       "id": "hans-pages",
@@ -576,14 +577,15 @@
           "repo": "github:LutheranInstitute/aeee-lab",
           "sha": "4c4accba586604cd4ca1ccdc26cc7cc19b972e34",
           "branch": "lab",
-          "branch_basis": "GitHub Pages source branch",
+          "branch_basis": "branch named in the manifest",
           "on_branch": true,
           "branch_head": "a9652218f6f57f4dfb6631283a6e79c3e814b062",
           "api": "https://api.github.com/repos/LutheranInstitute/aeee-lab/compare/4c4accb...lab"
         },
         "status": "verified",
-        "checked_at_utc": "2026-12-29T20:01:45Z"
-      }
+        "checked_at_utc": "2026-12-29T20:06:32Z"
+      },
+      "branch": "lab"
     }
   ],
   "pending": [
