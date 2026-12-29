@@ -1,0 +1,637 @@
+{
+  "schema": "ae.continuity/0.1",
+  "title": "Engineering continuity · Hark (experience/distribution) + Axioma (computational/trust)",
+  "principal": "HUMAN://ROOT · Yael Méndez",
+  "canonical_rule": "Only a merge by Yael into main makes an entry canonical. Agents propose by pull request.",
+  "evidence_rule": "A deployment is 'verified' only when scripts/verify.py fetched it and confirmed it in the same run. Agent reports are claims, not evidence. Anything that fails a check is 'unverified' with the reason and is never claimed.",
+  "principles": [
+    {
+      "id": "one-principal",
+      "text": "Many agents. One principal."
+    },
+    {
+      "id": "authority",
+      "text": "Context may propagate. Authority does not."
+    },
+    {
+      "id": "evidence",
+      "text": "Evidence ≠ Authority: supervision informs, the human decides."
+    },
+    {
+      "id": "mission",
+      "text": "OCW → OSW → human prosperity."
+    },
+    {
+      "id": "students",
+      "text": "Never sell to students."
+    }
+  ],
+  "layers": [
+    {
+      "id": "human-root",
+      "name": "HUMAN://ROOT",
+      "role": "The principal. Sole source of authority; seals, merges, approves.",
+      "owner": "yael",
+      "status": "active"
+    },
+    {
+      "id": "paegr-vaewport",
+      "name": "PÆGR·VÆWPORT",
+      "role": "Væwport layer (Rust → WASM → CSS → HTML) and PÆGR, the companion where agents page the human and the human seals.",
+      "owner": "hark",
+      "status": "active"
+    },
+    {
+      "id": "aetv-zacapa",
+      "name": "æ📺·Zacapa.ai",
+      "role": "The TV surface (sala, æ TV, mundo) and Zacapa.ai place/geolocation lab.",
+      "owner": "hark",
+      "status": "active"
+    },
+    {
+      "id": "iaamano-osw",
+      "name": "IA a Mano·#OSW",
+      "role": "Pedagogy and the open films/proofs: one difficult passage at a time; every class ends with the learner's own copy, a test, and something they can teach.",
+      "owner": "hark",
+      "status": "active"
+    },
+    {
+      "id": "asimov-waetz-hans",
+      "name": "Asimov·Wætz·HANS",
+      "role": "Embodied agents and faces (canonical asimov-face, HANS robot face, wætz).",
+      "owner": "hark",
+      "status": "active"
+    },
+    {
+      "id": "llm-ae",
+      "name": ".llm·.æ",
+      "role": "Packages: .llm transports intelligence, .æ preserves the human root (OSW Package Spec v0.2; llm/1 compatibility profile).",
+      "owner": "hark",
+      "status": "active"
+    },
+    {
+      "id": "axioma-neuromitosis",
+      "name": "Axioma·Neuromitosis",
+      "role": "Computational/trust layer: Axioma (computational axioms, ælgbr) and Neuromitosis (recursive composition).",
+      "owner": "axioma",
+      "status": "active",
+      "note": "Hark-side records only. The Axioma agent adds its own deployments, Spaces and terminology by pull request (claimed_by: axioma), under the same evidence rules.",
+      "sources": [
+        "github:LutheranInstitute/axioma (axioma-core; tags v0.2.6, v0.3.2)",
+        "github:LutheranInstitute/neuromitosis (recursive composition engine)",
+        "https://lutheraninstitute.github.io/aeee-lab/lab/axioma/host-inspector/ (read-only Sovereign Host Inspector)"
+      ]
+    },
+    {
+      "id": "ae-store",
+      "name": "æ⛽️store",
+      "role": "Proposed resolution/store layer (llm.store / æ.store).",
+      "owner": "unassigned",
+      "status": "proposed"
+    },
+    {
+      "id": "witness",
+      "name": "æ🔏·Witness",
+      "role": "Seals, receipts and machine-checkable proofs, including this manifest's evidence.",
+      "owner": "shared",
+      "status": "active"
+    }
+  ],
+  "glossary": {
+    "æ1": "Environment (Yael, 2026-10-14). In the æ-space authority axis: æ1 = published.",
+    "æ2": "Private Client. In the authority axis: operator. Actions at æ2 wait for the human's v| seal in PÆGR.",
+    "æ3": "Soværeign Client. In the authority axis: custody. Highest-consequence actions; require an explicit human seal.",
+    "æQR": "Portable Address: a QR badge plus a manifest (aeqr 0.1) that resolves to an æ address, e.g. one per æ TV channel.",
+    "væwport": "A viewport that agents can propose into and that the human seals. The outer system; TV, computer, phone, PÆGR and PLÆYR are surfaces inside it.",
+    "PÆGR": "One-file pager chassis (paegr.js + Rust/WASM core): agents page the human, æ2 waits for a v| signature, every alert gets a SHA-256 receipt.",
+    "seal": "The human's v| approval in PÆGR (hold to sign). A seal is a decision, not a check.",
+    "receipt": "A SHA-256 chained record of an alert, proposal or seal (hash = prev + '|' + JSON in insertion order).",
+    "sala": "æ://motion_pictures, the film room at LutheranInstitute/molt-photos; the TV is the computer and there is no remote.",
+    "parrilla": "The æ TV channel lineup (canales.json).",
+    "OSW proofs": "Per-film machine checks (scripts/check_osw.py) published as proofs/status.json: pasó, espera firma, falló, exenta.",
+    "mundo": "The channel outside the sala: an iptv-org guide of Spanish/LatAm channels, streams only after a tap (OSW-15 out-of-sala zone)."
+  },
+  "deployments": [
+    {
+      "id": "molt-sala-home",
+      "layer": "aetv-zacapa",
+      "claimed_by": "hark",
+      "url": "https://lutheraninstitute.github.io/molt-photos/",
+      "repo": "github:LutheranInstitute/molt-photos",
+      "commit": "d22f25f",
+      "evidence": {
+        "http": {
+          "url": "https://lutheraninstitute.github.io/molt-photos/",
+          "status": 200,
+          "sha256": "c0f029b2440139db88b4518e2dfec5166d797fa7ef34a00612c1f553596fee23",
+          "bytes": 23355
+        },
+        "commit": {
+          "repo": "github:LutheranInstitute/molt-photos",
+          "sha": "d22f25fcb0bd798bca281f990662bed2f9fe62aa",
+          "branch": "main",
+          "branch_basis": "GitHub Pages source branch",
+          "on_branch": true,
+          "branch_head": "d22f25fcb0bd798bca281f990662bed2f9fe62aa",
+          "api": "https://api.github.com/repos/LutheranInstitute/molt-photos/compare/d22f25f...main"
+        },
+        "status": "verified",
+        "checked_at_utc": "2026-12-29T20:01:45Z"
+      }
+    },
+    {
+      "id": "molt-paegr-tv",
+      "layer": "paegr-vaewport",
+      "claimed_by": "hark",
+      "url": "https://lutheraninstitute.github.io/molt-photos/paegr/",
+      "repo": "github:LutheranInstitute/molt-photos",
+      "commit": "037cfba",
+      "evidence": {
+        "http": {
+          "url": "https://lutheraninstitute.github.io/molt-photos/paegr/",
+          "status": 200,
+          "sha256": "d23d9e0c7d3b26dc9079c7c13c5c98a327aa21e4f6faef70fffadde6d6ef5662",
+          "bytes": 11232
+        },
+        "commit": {
+          "repo": "github:LutheranInstitute/molt-photos",
+          "sha": "037cfbafc6612c638f54779f4c559cde59671fc7",
+          "branch": "main",
+          "branch_basis": "GitHub Pages source branch",
+          "on_branch": true,
+          "branch_head": "d22f25fcb0bd798bca281f990662bed2f9fe62aa",
+          "api": "https://api.github.com/repos/LutheranInstitute/molt-photos/compare/037cfba...main"
+        },
+        "status": "verified",
+        "checked_at_utc": "2026-12-29T20:01:45Z"
+      }
+    },
+    {
+      "id": "molt-mundo",
+      "layer": "aetv-zacapa",
+      "claimed_by": "hark",
+      "url": "https://lutheraninstitute.github.io/molt-photos/mundo/",
+      "repo": "github:LutheranInstitute/molt-photos",
+      "commit": "d22f25f",
+      "evidence": {
+        "http": {
+          "url": "https://lutheraninstitute.github.io/molt-photos/mundo/",
+          "status": 200,
+          "sha256": "8202aaee8c1d78d6eb4b78cc6ae99b85b9674ca3fd658f3b6339bc6f1b3ed5fa",
+          "bytes": 84878
+        },
+        "commit": {
+          "repo": "github:LutheranInstitute/molt-photos",
+          "sha": "d22f25fcb0bd798bca281f990662bed2f9fe62aa",
+          "branch": "main",
+          "branch_basis": "GitHub Pages source branch",
+          "on_branch": true,
+          "branch_head": "d22f25fcb0bd798bca281f990662bed2f9fe62aa",
+          "api": "https://api.github.com/repos/LutheranInstitute/molt-photos/compare/d22f25f...main"
+        },
+        "status": "verified",
+        "checked_at_utc": "2026-12-29T20:01:45Z"
+      }
+    },
+    {
+      "id": "film-osw-02",
+      "layer": "iaamano-osw",
+      "claimed_by": "hark",
+      "url": "https://lutheraninstitute.github.io/molt-photos/films/osw-02-duplica-un-space-es/",
+      "repo": "github:LutheranInstitute/molt-photos",
+      "evidence": {
+        "http": {
+          "url": "https://lutheraninstitute.github.io/molt-photos/films/osw-02-duplica-un-space-es/",
+          "status": 200,
+          "sha256": "73241cc3b5b97d7fd6d19bac591f935bdb3ad9a82485a5c155f69ad1fec88a0e",
+          "bytes": 8176
+        },
+        "status": "verified",
+        "checked_at_utc": "2026-12-29T20:01:05Z"
+      }
+    },
+    {
+      "id": "film-attentionisallyouneed-en",
+      "layer": "iaamano-osw",
+      "claimed_by": "hark",
+      "url": "https://lutheraninstitute.github.io/molt-photos/films/attentionisallyouneed-en/",
+      "repo": "github:LutheranInstitute/molt-photos",
+      "evidence": {
+        "http": {
+          "url": "https://lutheraninstitute.github.io/molt-photos/films/attentionisallyouneed-en/",
+          "status": 200,
+          "sha256": "62de15db84e64c6b4cef60c855994c065db33e6bc63e905a674c7d029a2fdb5b",
+          "bytes": 3765
+        },
+        "status": "verified",
+        "checked_at_utc": "2026-12-29T20:01:05Z"
+      }
+    },
+    {
+      "id": "molt-proofs-status",
+      "layer": "witness",
+      "claimed_by": "hark",
+      "url": "https://lutheraninstitute.github.io/molt-photos/proofs/status.json",
+      "repo": "github:LutheranInstitute/molt-photos",
+      "commit": "7e2d53e",
+      "evidence": {
+        "http": {
+          "url": "https://lutheraninstitute.github.io/molt-photos/proofs/status.json",
+          "status": 200,
+          "sha256": "836d27c567647a3a8edeeb854b9cddf6d21c862196ff1bfafa9502026245f467",
+          "bytes": 15935
+        },
+        "commit": {
+          "repo": "github:LutheranInstitute/molt-photos",
+          "sha": "7e2d53e115f72ec5602e47efcd1b2842348f69b1",
+          "branch": "main",
+          "branch_basis": "GitHub Pages source branch",
+          "on_branch": true,
+          "branch_head": "d22f25fcb0bd798bca281f990662bed2f9fe62aa",
+          "api": "https://api.github.com/repos/LutheranInstitute/molt-photos/compare/7e2d53e...main"
+        },
+        "status": "verified",
+        "checked_at_utc": "2026-12-29T20:01:45Z"
+      }
+    },
+    {
+      "id": "paegr-pages",
+      "layer": "paegr-vaewport",
+      "claimed_by": "hark",
+      "url": "https://lutheraninstitute.github.io/paegr/",
+      "key_file": "https://lutheraninstitute.github.io/paegr/paegr_core.wasm",
+      "repo": "github:LutheranInstitute/paegr",
+      "commit": "d30f2b0",
+      "evidence": {
+        "http": {
+          "url": "https://lutheraninstitute.github.io/paegr/",
+          "status": 200,
+          "sha256": "394089d436bb94f29736c7117b0d2e76c5e9eb6b654f8d4dd415e6c755f9af10",
+          "bytes": 5478
+        },
+        "key_file": {
+          "url": "https://lutheraninstitute.github.io/paegr/paegr_core.wasm",
+          "status": 200,
+          "sha256": "993746538cb58058658b0de1c4a04874c1a3f19975faf98a79ff239527abfa4d",
+          "bytes": 39840
+        },
+        "commit": {
+          "repo": "github:LutheranInstitute/paegr",
+          "sha": "d30f2b065204d289177f466ea53c6716334bba19",
+          "branch": "main",
+          "branch_basis": "GitHub Pages source branch",
+          "on_branch": true,
+          "branch_head": "d30f2b065204d289177f466ea53c6716334bba19",
+          "api": "https://api.github.com/repos/LutheranInstitute/paegr/compare/d30f2b0...main"
+        },
+        "status": "verified",
+        "checked_at_utc": "2026-12-29T20:01:45Z"
+      }
+    },
+    {
+      "id": "hf-paegr",
+      "layer": "paegr-vaewport",
+      "claimed_by": "hark",
+      "url": "https://commandprompt-paegr.static.hf.space/",
+      "key_file": "https://commandprompt-paegr.static.hf.space/paegr_core.wasm",
+      "repo": "hf-space:CommandPrompt/paegr",
+      "commit": "c6f403a",
+      "evidence": {
+        "http": {
+          "url": "https://commandprompt-paegr.static.hf.space/",
+          "status": 200,
+          "sha256": "e8b50638422b3c5270f21b8f5c06e548a1ccaadcdba89f79500f18ab50b1bc94",
+          "bytes": 6005
+        },
+        "key_file": {
+          "url": "https://commandprompt-paegr.static.hf.space/paegr_core.wasm",
+          "status": 200,
+          "sha256": "993746538cb58058658b0de1c4a04874c1a3f19975faf98a79ff239527abfa4d",
+          "bytes": 39840
+        },
+        "commit": {
+          "repo": "hf-space:CommandPrompt/paegr",
+          "sha": "c6f403a0597d19dfdabdffef3d502d00f66a7fac",
+          "branch": "main",
+          "branch_basis": "Space main",
+          "on_branch": true,
+          "branch_head": "c6f403a0597d19dfdabdffef3d502d00f66a7fac",
+          "api": "https://huggingface.co/api/spaces/CommandPrompt/paegr/commits/main"
+        },
+        "status": "verified",
+        "checked_at_utc": "2026-12-29T20:01:45Z"
+      }
+    },
+    {
+      "id": "hf-ae-canales",
+      "layer": "aetv-zacapa",
+      "claimed_by": "hark",
+      "url": "https://huggingface.co/spaces/CommandPrompt/ae/resolve/main/canales.json",
+      "json_count": {
+        "key": "canales",
+        "equals": 35
+      },
+      "repo": "hf-space:CommandPrompt/ae",
+      "commit": "39d0e21",
+      "evidence": {
+        "http": {
+          "url": "https://huggingface.co/spaces/CommandPrompt/ae/resolve/main/canales.json",
+          "status": 200,
+          "sha256": "c929c529265cf20d9c05ba01a273c8811d8e0042579fdbf2f05617602259d052",
+          "bytes": 10980,
+          "final_url": "https://huggingface.co/api/resolve-cache/spaces/CommandPrompt/ae/39d0e21cdd9e2dfbec3512d4b62fa09fc15e05cc/canales.json?%2Fspaces%2FCommandPrompt%2Fae%2Fresolve%2Fmain%2Fcanales.json=&etag=%22120e2f82b9f645740ee206e2da30e6dbb0f9082d%22"
+        },
+        "json_count": {
+          "key": "canales",
+          "count": 35,
+          "expected": 35
+        },
+        "commit": {
+          "repo": "hf-space:CommandPrompt/ae",
+          "sha": "39d0e21cdd9e2dfbec3512d4b62fa09fc15e05cc",
+          "branch": "main",
+          "branch_basis": "Space main",
+          "on_branch": true,
+          "branch_head": "39d0e21cdd9e2dfbec3512d4b62fa09fc15e05cc",
+          "api": "https://huggingface.co/api/spaces/CommandPrompt/ae/commits/main"
+        },
+        "status": "verified",
+        "checked_at_utc": "2026-12-29T20:01:45Z"
+      }
+    },
+    {
+      "id": "aetv-home",
+      "layer": "aetv-zacapa",
+      "claimed_by": "hark",
+      "url": "https://tv.xn--l-3fa.app/",
+      "repo": "github:LutheranInstitute/ae-tv",
+      "commit": "314cdc1",
+      "evidence": {
+        "http": {
+          "url": "https://tv.xn--l-3fa.app/",
+          "status": 200,
+          "sha256": "7edfda1d79495cbe59395a6e4dbca35499c618cdbbc31263d4bd606cefeb7846",
+          "bytes": 27667
+        },
+        "commit": {
+          "repo": "github:LutheranInstitute/ae-tv",
+          "sha": "314cdc133c978446b8f2b2728e7c0f37993a9a11",
+          "branch": "main",
+          "branch_basis": "GitHub Pages source branch",
+          "on_branch": true,
+          "branch_head": "4fbcebb86a434db058669c5826df92f812544cce",
+          "api": "https://api.github.com/repos/LutheranInstitute/ae-tv/compare/314cdc1...main"
+        },
+        "status": "verified",
+        "checked_at_utc": "2026-12-29T20:01:45Z"
+      }
+    },
+    {
+      "id": "aetv-canales-sync",
+      "layer": "aetv-zacapa",
+      "claimed_by": "hark",
+      "url": "https://tv.xn--l-3fa.app/canales.json",
+      "json_count": {
+        "key": "canales",
+        "equals": 35
+      },
+      "repo": "github:LutheranInstitute/ae-tv",
+      "commit": "c7aa54c",
+      "evidence": {
+        "http": {
+          "url": "https://tv.xn--l-3fa.app/canales.json",
+          "status": 200,
+          "sha256": "c929c529265cf20d9c05ba01a273c8811d8e0042579fdbf2f05617602259d052",
+          "bytes": 10980
+        },
+        "json_count": {
+          "key": "canales",
+          "count": 35,
+          "expected": 35
+        },
+        "commit": {
+          "repo": "github:LutheranInstitute/ae-tv",
+          "sha": "c7aa54c403571e39e300f7f373c57d65dced8dd7",
+          "branch": "main",
+          "branch_basis": "GitHub Pages source branch",
+          "on_branch": true,
+          "branch_head": "4fbcebb86a434db058669c5826df92f812544cce",
+          "api": "https://api.github.com/repos/LutheranInstitute/ae-tv/compare/c7aa54c...main"
+        },
+        "status": "verified",
+        "checked_at_utc": "2026-12-29T20:01:45Z"
+      }
+    },
+    {
+      "id": "aetv-aeqr",
+      "layer": "aetv-zacapa",
+      "claimed_by": "hark",
+      "url": "https://tv.xn--l-3fa.app/aeqr/",
+      "repo": "github:LutheranInstitute/ae-tv",
+      "commit": "4a904da",
+      "evidence": {
+        "http": {
+          "url": "https://tv.xn--l-3fa.app/aeqr/",
+          "status": 200,
+          "sha256": "1dae953eb511120a9f9df7f4e88e29104ff400e2b62ef79857b2c1891bc7b7ca",
+          "bytes": 12357
+        },
+        "commit": {
+          "repo": "github:LutheranInstitute/ae-tv",
+          "sha": "4a904da8191d97acda4623e9bc5cb8bdb4b742cb",
+          "branch": "main",
+          "branch_basis": "GitHub Pages source branch",
+          "on_branch": true,
+          "branch_head": "4fbcebb86a434db058669c5826df92f812544cce",
+          "api": "https://api.github.com/repos/LutheranInstitute/ae-tv/compare/4a904da...main"
+        },
+        "status": "verified",
+        "checked_at_utc": "2026-12-29T20:01:45Z"
+      }
+    },
+    {
+      "id": "aetv-discover",
+      "layer": "aetv-zacapa",
+      "claimed_by": "hark",
+      "url": "https://tv.xn--l-3fa.app/discover/",
+      "repo": "github:LutheranInstitute/ae-tv",
+      "commit": "4fbcebb",
+      "evidence": {
+        "http": {
+          "url": "https://tv.xn--l-3fa.app/discover/",
+          "status": 200,
+          "sha256": "6c2e437758987651b14fd36000cbd9ab7477d46d2a31971a0a8c36708eaec2f1",
+          "bytes": 7893
+        },
+        "commit": {
+          "repo": "github:LutheranInstitute/ae-tv",
+          "sha": "4fbcebb86a434db058669c5826df92f812544cce",
+          "branch": "main",
+          "branch_basis": "GitHub Pages source branch",
+          "on_branch": true,
+          "branch_head": "4fbcebb86a434db058669c5826df92f812544cce",
+          "api": "https://api.github.com/repos/LutheranInstitute/ae-tv/compare/4fbcebb...main"
+        },
+        "status": "verified",
+        "checked_at_utc": "2026-12-29T20:01:45Z"
+      }
+    },
+    {
+      "id": "asimov-face",
+      "layer": "asimov-waetz-hans",
+      "claimed_by": "hark",
+      "url": "https://lutheraninstitute.github.io/aeee-lab/lab/face/asimov/",
+      "repo": "github:LutheranInstitute/aeee-lab",
+      "commit": "8653c33",
+      "evidence": {
+        "http": {
+          "url": "https://lutheraninstitute.github.io/aeee-lab/lab/face/asimov/",
+          "status": 200,
+          "sha256": "89a574ac3dc21fce2f2eb004df4f7c0ab27524c954fc24915f3e76f31b3b219a",
+          "bytes": 11014
+        },
+        "commit": {
+          "repo": "github:LutheranInstitute/aeee-lab",
+          "sha": "8653c3301cc45fcec74457498533e752223cb3fe",
+          "branch": "lab",
+          "branch_basis": "GitHub Pages source branch",
+          "on_branch": true,
+          "branch_head": "a9652218f6f57f4dfb6631283a6e79c3e814b062",
+          "api": "https://api.github.com/repos/LutheranInstitute/aeee-lab/compare/8653c33...lab"
+        },
+        "status": "verified",
+        "checked_at_utc": "2026-12-29T20:01:45Z"
+      }
+    },
+    {
+      "id": "hans-pages",
+      "layer": "asimov-waetz-hans",
+      "claimed_by": "hark",
+      "url": "https://lutheraninstitute.github.io/HANS/",
+      "repo": "github:LutheranInstitute/HANS",
+      "commit": "253bad3",
+      "evidence": {
+        "http": {
+          "url": "https://lutheraninstitute.github.io/HANS/",
+          "status": 200,
+          "sha256": "b8fc08b7fe7c69dd1f2fca4d589013d3aafeb2865b0d3d20a3711d797811aed3",
+          "bytes": 365619
+        },
+        "commit": {
+          "repo": "github:LutheranInstitute/HANS",
+          "sha": "253bad3107409924a3d24b77ebfd372d4a3437bf",
+          "branch": "main",
+          "branch_basis": "GitHub Pages source branch",
+          "on_branch": true,
+          "branch_head": "1b321b9bd190bbe153981d8ebb971e11c2437df1",
+          "api": "https://api.github.com/repos/LutheranInstitute/HANS/compare/253bad3...main"
+        },
+        "status": "verified",
+        "checked_at_utc": "2026-12-29T20:01:45Z"
+      }
+    },
+    {
+      "id": "axioma-core-v0.3.2",
+      "layer": "axioma-neuromitosis",
+      "claimed_by": "hark",
+      "url": "https://raw.githubusercontent.com/LutheranInstitute/axioma/v0.3.2/Cargo.toml",
+      "repo": "github:LutheranInstitute/axioma",
+      "commit": "69d0202",
+      "note": "tag v0.3.2",
+      "evidence": {
+        "http": {
+          "url": "https://raw.githubusercontent.com/LutheranInstitute/axioma/v0.3.2/Cargo.toml",
+          "status": 200,
+          "sha256": "8e489cbc3ca53bf81205455f11a9c10545788a63728528510ff590c0e12ad063",
+          "bytes": 713
+        },
+        "commit": {
+          "repo": "github:LutheranInstitute/axioma",
+          "sha": "69d020266b650e87d01cc83bb8f8adc6813dbe92",
+          "branch": "main",
+          "branch_basis": "default branch",
+          "on_branch": true,
+          "branch_head": "69d020266b650e87d01cc83bb8f8adc6813dbe92",
+          "api": "https://api.github.com/repos/LutheranInstitute/axioma/compare/69d0202...main"
+        },
+        "status": "verified",
+        "checked_at_utc": "2026-12-29T20:02:42Z"
+      }
+    },
+    {
+      "id": "axioma-host-inspector",
+      "layer": "axioma-neuromitosis",
+      "claimed_by": "hark",
+      "url": "https://lutheraninstitute.github.io/aeee-lab/lab/axioma/host-inspector/",
+      "repo": "github:LutheranInstitute/aeee-lab",
+      "commit": "4c4accb",
+      "evidence": {
+        "http": {
+          "url": "https://lutheraninstitute.github.io/aeee-lab/lab/axioma/host-inspector/",
+          "status": 200,
+          "sha256": "d60dfbed613b83eca5036a583c10e5c604c6d9bbf68b6b3f6931d9d4bc52d5c1",
+          "bytes": 12106
+        },
+        "commit": {
+          "repo": "github:LutheranInstitute/aeee-lab",
+          "sha": "4c4accba586604cd4ca1ccdc26cc7cc19b972e34",
+          "branch": "lab",
+          "branch_basis": "GitHub Pages source branch",
+          "on_branch": true,
+          "branch_head": "a9652218f6f57f4dfb6631283a6e79c3e814b062",
+          "api": "https://api.github.com/repos/LutheranInstitute/aeee-lab/compare/4c4accb...lab"
+        },
+        "status": "verified",
+        "checked_at_utc": "2026-12-29T20:01:45Z"
+      }
+    }
+  ],
+  "pending": [
+    {
+      "id": "seal-films",
+      "layer": "paegr-vaewport",
+      "waits_on": "yael",
+      "text": "Seal the films waiting for a v| signature in Pægr TV.",
+      "count_from": {
+        "url": "https://lutheraninstitute.github.io/molt-photos/proofs/status.json",
+        "path": "counts.espera"
+      },
+      "count": 11
+    },
+    {
+      "id": "episode-03",
+      "layer": "iaamano-osw",
+      "waits_on": "hark",
+      "text": "Episode 03 «Forkeá en GitHub» (third step of the 2027 pedagogical manifesto)."
+    },
+    {
+      "id": "flick-festival",
+      "layer": "iaamano-osw",
+      "waits_on": "yael",
+      "text": "Flick AI Film Festival submission.",
+      "deadline": "2027-01-15T23:59:00-08:00"
+    },
+    {
+      "id": "molt-photos-dns",
+      "layer": "aetv-zacapa",
+      "waits_on": "yael",
+      "text": "Point molt.photos DNS to GitHub Pages; add the CNAME file only after DNS resolves (DNS first, CNAME second)."
+    },
+    {
+      "id": "zacapa-embed-vs-link",
+      "layer": "aetv-zacapa",
+      "waits_on": "yael",
+      "text": "Zacapamericana videos: vendor the MP4s into the sala (offline) or keep them linked from the HF Space; media license to confirm."
+    },
+    {
+      "id": "vaewport-003-remote",
+      "layer": "paegr-vaewport",
+      "waits_on": "yael",
+      "text": "Remove the PLÆYR remote control from VÆWPORT 003 (conflicts with 'TV is a computer, no remote; Pægr is the companion')."
+    }
+  ],
+  "kept_private": {
+    "count": 4,
+    "note": "Personal, financial and security items (as recorded on the Hark side, 2026-12-29) are tracked outside this public repo. Only their count appears here."
+  }
+}
