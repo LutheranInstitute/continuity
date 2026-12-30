@@ -379,11 +379,11 @@
           "branch": "main",
           "branch_basis": "GitHub Pages source branch",
           "on_branch": true,
-          "branch_head": "4fbcebb86a434db058669c5826df92f812544cce",
+          "branch_head": "06860bdfb441cf3e2a70846c4e0286750c282df5",
           "api": "https://api.github.com/repos/LutheranInstitute/ae-tv/compare/314cdc1...main"
         },
         "status": "verified",
-        "checked_at_utc": "2026-12-29T20:01:45Z"
+        "checked_at_utc": "2026-12-30T18:41:00Z"
       }
     },
     {
@@ -415,11 +415,11 @@
           "branch": "main",
           "branch_basis": "GitHub Pages source branch",
           "on_branch": true,
-          "branch_head": "4fbcebb86a434db058669c5826df92f812544cce",
+          "branch_head": "06860bdfb441cf3e2a70846c4e0286750c282df5",
           "api": "https://api.github.com/repos/LutheranInstitute/ae-tv/compare/c7aa54c...main"
         },
         "status": "verified",
-        "checked_at_utc": "2026-12-29T20:01:45Z"
+        "checked_at_utc": "2026-12-30T18:41:00Z"
       }
     },
     {
@@ -442,11 +442,11 @@
           "branch": "main",
           "branch_basis": "GitHub Pages source branch",
           "on_branch": true,
-          "branch_head": "4fbcebb86a434db058669c5826df92f812544cce",
+          "branch_head": "06860bdfb441cf3e2a70846c4e0286750c282df5",
           "api": "https://api.github.com/repos/LutheranInstitute/ae-tv/compare/4a904da...main"
         },
         "status": "verified",
-        "checked_at_utc": "2026-12-29T20:01:45Z"
+        "checked_at_utc": "2026-12-30T18:41:00Z"
       }
     },
     {
@@ -460,8 +460,8 @@
         "http": {
           "url": "https://tv.xn--l-3fa.app/discover/",
           "status": 200,
-          "sha256": "6c2e437758987651b14fd36000cbd9ab7477d46d2a31971a0a8c36708eaec2f1",
-          "bytes": 7893
+          "sha256": "43a820c3e2544cb4ddd7ec95b7426d8fdf60741be73cc0758a18f7d5f404b80a",
+          "bytes": 8592
         },
         "commit": {
           "repo": "github:LutheranInstitute/ae-tv",
@@ -469,11 +469,11 @@
           "branch": "main",
           "branch_basis": "GitHub Pages source branch",
           "on_branch": true,
-          "branch_head": "4fbcebb86a434db058669c5826df92f812544cce",
+          "branch_head": "06860bdfb441cf3e2a70846c4e0286750c282df5",
           "api": "https://api.github.com/repos/LutheranInstitute/ae-tv/compare/4fbcebb...main"
         },
         "status": "verified",
-        "checked_at_utc": "2026-12-29T20:01:45Z"
+        "checked_at_utc": "2026-12-30T18:41:00Z"
       }
     },
     {
