@@ -123,8 +123,8 @@
         "http": {
           "url": "https://lutheraninstitute.github.io/molt-photos/",
           "status": 200,
-          "sha256": "e6a787607e2e6594463bcd779845531ba849a616b5f79124cb188d288e3fa48d",
-          "bytes": 25996
+          "sha256": "474de99aba8ad539380b85a551ca267ea2f577714629539e70f4dda2f6981519",
+          "bytes": 42167
         },
         "commit": {
           "repo": "github:LutheranInstitute/molt-photos",
@@ -132,11 +132,11 @@
           "branch": "main",
           "branch_basis": "GitHub Pages source branch",
           "on_branch": true,
-          "branch_head": "49539471475364613ecbf12da833698e607ea323",
+          "branch_head": "700df670edf0e2dfb982ecaa7e290aa629bfdfb1",
           "api": "https://api.github.com/repos/LutheranInstitute/molt-photos/compare/d22f25f...main"
         },
         "status": "verified",
-        "checked_at_utc": "2026-12-31T18:58:33Z"
+        "checked_at_utc": "2027-01-01T19:00:03Z"
       }
     },
     {
@@ -150,8 +150,8 @@
         "http": {
           "url": "https://lutheraninstitute.github.io/molt-photos/paegr/",
           "status": 200,
-          "sha256": "c192730dd135830847c1c21d202c1c3a2b22d30a645a1fb86e53a4a15331ae2a",
-          "bytes": 11756
+          "sha256": "3aa07790453d20fc2bcd08bd833d1facfc5f6f04184a1f6329c5550cc0e249c5",
+          "bytes": 16562
         },
         "commit": {
           "repo": "github:LutheranInstitute/molt-photos",
@@ -159,11 +159,11 @@
           "branch": "main",
           "branch_basis": "GitHub Pages source branch",
           "on_branch": true,
-          "branch_head": "49539471475364613ecbf12da833698e607ea323",
+          "branch_head": "700df670edf0e2dfb982ecaa7e290aa629bfdfb1",
           "api": "https://api.github.com/repos/LutheranInstitute/molt-photos/compare/037cfba...main"
         },
         "status": "verified",
-        "checked_at_utc": "2026-12-31T18:58:33Z"
+        "checked_at_utc": "2027-01-01T19:00:03Z"
       }
     },
     {
@@ -186,11 +186,11 @@
           "branch": "main",
           "branch_basis": "GitHub Pages source branch",
           "on_branch": true,
-          "branch_head": "49539471475364613ecbf12da833698e607ea323",
+          "branch_head": "700df670edf0e2dfb982ecaa7e290aa629bfdfb1",
           "api": "https://api.github.com/repos/LutheranInstitute/molt-photos/compare/d22f25f...main"
         },
         "status": "verified",
-        "checked_at_utc": "2026-12-31T18:58:33Z"
+        "checked_at_utc": "2027-01-01T19:00:03Z"
       }
     },
     {
@@ -238,8 +238,8 @@
         "http": {
           "url": "https://lutheraninstitute.github.io/molt-photos/proofs/status.json",
           "status": 200,
-          "sha256": "f31bdea4f0f7c38ed9375d9ed6555053c78edfd5f2c882f8c19f4be74aeb6319",
-          "bytes": 17241
+          "sha256": "6742a5adffb58620caa3989d377ee27c57c0d73e26c7c240b217669b885b12d0",
+          "bytes": 27068
         },
         "commit": {
           "repo": "github:LutheranInstitute/molt-photos",
@@ -247,11 +247,11 @@
           "branch": "main",
           "branch_basis": "GitHub Pages source branch",
           "on_branch": true,
-          "branch_head": "49539471475364613ecbf12da833698e607ea323",
+          "branch_head": "700df670edf0e2dfb982ecaa7e290aa629bfdfb1",
           "api": "https://api.github.com/repos/LutheranInstitute/molt-photos/compare/7e2d53e...main"
         },
         "status": "verified",
-        "checked_at_utc": "2026-12-31T18:58:33Z"
+        "checked_at_utc": "2027-01-01T19:00:03Z"
       }
     },
     {
@@ -337,13 +337,13 @@
         "http": {
           "url": "https://huggingface.co/spaces/CommandPrompt/ae/resolve/main/canales.json",
           "status": 200,
-          "sha256": "c929c529265cf20d9c05ba01a273c8811d8e0042579fdbf2f05617602259d052",
-          "bytes": 10980,
-          "final_url": "https://huggingface.co/api/resolve-cache/spaces/CommandPrompt/ae/bd0b6ea3973876883e850dfc70f1997b65901013/canales.json?%2Fspaces%2FCommandPrompt%2Fae%2Fresolve%2Fmain%2Fcanales.json=&etag=%22120e2f82b9f645740ee206e2da30e6dbb0f9082d%22"
+          "sha256": "98cff8687f9bde7ae34fa44d7b911c3174ca98a0fdc25ab9b18377f925f24efd",
+          "bytes": 12336,
+          "final_url": "https://huggingface.co/api/resolve-cache/spaces/CommandPrompt/ae/b2c351c2776445e0c8e831e3c040fd18bf9a7649/canales.json?%2Fspaces%2FCommandPrompt%2Fae%2Fresolve%2Fmain%2Fcanales.json=&etag=%220c527bcd60a6928384b655bb8593fd53dfdf608e%22"
         },
         "json_count": {
           "key": "canales",
-          "count": 35,
+          "count": 40,
           "expected": 35
         },
         "commit": {
@@ -352,11 +352,12 @@
           "branch": "main",
           "branch_basis": "Space main",
           "on_branch": true,
-          "branch_head": "bd0b6ea3973876883e850dfc70f1997b65901013",
+          "branch_head": "b2c351c2776445e0c8e831e3c040fd18bf9a7649",
           "api": "https://huggingface.co/api/spaces/CommandPrompt/ae/commits/main"
         },
-        "status": "verified",
-        "checked_at_utc": "2026-12-31T18:58:33Z"
+        "status": "unverified",
+        "reason": "canales has 40, expected 35",
+        "checked_at_utc": "2027-01-01T19:00:03Z"
       }
     },
     {
@@ -370,8 +371,8 @@
         "http": {
           "url": "https://tv.xn--l-3fa.app/",
           "status": 200,
-          "sha256": "7edfda1d79495cbe59395a6e4dbca35499c618cdbbc31263d4bd606cefeb7846",
-          "bytes": 27667
+          "sha256": "84f308433ffdcc2f24ab6d7e7d0a28837e1753d5000f8b4a80bc83512158053c",
+          "bytes": 28464
         },
         "commit": {
           "repo": "github:LutheranInstitute/ae-tv",
@@ -379,11 +380,11 @@
           "branch": "main",
           "branch_basis": "GitHub Pages source branch",
           "on_branch": true,
-          "branch_head": "06860bdfb441cf3e2a70846c4e0286750c282df5",
+          "branch_head": "d4ae3f35c51542272a5ff75a61c24122a1264082",
           "api": "https://api.github.com/repos/LutheranInstitute/ae-tv/compare/314cdc1...main"
         },
         "status": "verified",
-        "checked_at_utc": "2026-12-30T18:41:00Z"
+        "checked_at_utc": "2027-01-01T19:00:03Z"
       }
     },
     {
@@ -401,12 +402,12 @@
         "http": {
           "url": "https://tv.xn--l-3fa.app/canales.json",
           "status": 200,
-          "sha256": "c929c529265cf20d9c05ba01a273c8811d8e0042579fdbf2f05617602259d052",
-          "bytes": 10980
+          "sha256": "98cff8687f9bde7ae34fa44d7b911c3174ca98a0fdc25ab9b18377f925f24efd",
+          "bytes": 12336
         },
         "json_count": {
           "key": "canales",
-          "count": 35,
+          "count": 40,
           "expected": 35
         },
         "commit": {
@@ -415,11 +416,12 @@
           "branch": "main",
           "branch_basis": "GitHub Pages source branch",
           "on_branch": true,
-          "branch_head": "06860bdfb441cf3e2a70846c4e0286750c282df5",
+          "branch_head": "d4ae3f35c51542272a5ff75a61c24122a1264082",
           "api": "https://api.github.com/repos/LutheranInstitute/ae-tv/compare/c7aa54c...main"
         },
-        "status": "verified",
-        "checked_at_utc": "2026-12-30T18:41:00Z"
+        "status": "unverified",
+        "reason": "canales has 40, expected 35",
+        "checked_at_utc": "2027-01-01T19:00:03Z"
       }
     },
     {
@@ -442,11 +444,11 @@
           "branch": "main",
           "branch_basis": "GitHub Pages source branch",
           "on_branch": true,
-          "branch_head": "06860bdfb441cf3e2a70846c4e0286750c282df5",
+          "branch_head": "d4ae3f35c51542272a5ff75a61c24122a1264082",
           "api": "https://api.github.com/repos/LutheranInstitute/ae-tv/compare/4a904da...main"
         },
         "status": "verified",
-        "checked_at_utc": "2026-12-30T18:41:00Z"
+        "checked_at_utc": "2027-01-01T19:00:03Z"
       }
     },
     {
@@ -469,11 +471,11 @@
           "branch": "main",
           "branch_basis": "GitHub Pages source branch",
           "on_branch": true,
-          "branch_head": "06860bdfb441cf3e2a70846c4e0286750c282df5",
+          "branch_head": "d4ae3f35c51542272a5ff75a61c24122a1264082",
           "api": "https://api.github.com/repos/LutheranInstitute/ae-tv/compare/4fbcebb...main"
         },
         "status": "verified",
-        "checked_at_utc": "2026-12-30T18:41:00Z"
+        "checked_at_utc": "2027-01-01T19:00:03Z"
       }
     },
     {
@@ -598,7 +600,7 @@
         "url": "https://lutheraninstitute.github.io/molt-photos/proofs/status.json",
         "path": "counts.espera"
       },
-      "count": 14
+      "count": 26
     },
     {
       "id": "episode-03",
