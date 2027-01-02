@@ -329,7 +329,7 @@
       "url": "https://huggingface.co/spaces/CommandPrompt/ae/resolve/main/canales.json",
       "json_count": {
         "key": "canales",
-        "equals": 35
+        "equals": 49
       },
       "repo": "hf-space:CommandPrompt/ae",
       "commit": "39d0e21",
@@ -394,7 +394,7 @@
       "url": "https://tv.xn--l-3fa.app/canales.json",
       "json_count": {
         "key": "canales",
-        "equals": 35
+        "equals": 49
       },
       "repo": "github:LutheranInstitute/ae-tv",
       "commit": "c7aa54c",
